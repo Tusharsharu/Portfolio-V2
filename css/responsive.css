@@ -1,0 +1,33 @@
+@media (min-width: 1700px) {
+  .rt {
+    --h: 740px;
+  }
+  h1 {
+    font-size: clamp(104px, 6.6vw, 136px);
+  }
+  .hb p {
+    font-size: 21px;
+  }
+  .pt {
+    width: 450px;
+  }
+  .pt h2,
+  .H2 {
+    font-size: 72px;
+  }
+  .de {
+    font-size: 22px;
+  }
+  .H {
+    font-size: 108px;
+  }
+}
+@media (max-height: 760px) and (min-width: 821px) {
+  .pg {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+  .ac3 {
+    margin-top: 36px;
+  }
+}
