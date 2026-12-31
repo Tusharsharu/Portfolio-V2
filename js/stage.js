@@ -51,6 +51,23 @@ class Stage extends Page {
         this.go('p' + i);
       }),
     );
+    const pv = this.$('.pv'),
+      im = pv.firstElementChild;
+    this.pvx = this.pvy = 0;
+    this.pv = pv;
+    this.$$('.rw').forEach((r) => {
+      this.on(r, 'pointerenter', () => {
+        const u = r.dataset.im;
+        this.pvo = !!u;
+        pv.style.opacity = u ? 1 : 0;
+        if (u) im.src = u;
+        this.wake();
+      });
+      this.on(r, 'pointerleave', () => {
+        this.pvo = false;
+        pv.style.opacity = 0;
+      });
+    });
   }
   stop(i) {
     return this.pins.s.top + (0.3 + i + 0.4) * this.H;
@@ -271,6 +288,18 @@ class Stage extends Page {
         this.act = act;
         this.db.forEach((n, k) => n.classList.toggle('on', k === act));
       }
+    }
+    if (this.pvo) {
+      const l = this.pv.parentNode.getBoundingClientRect(),
+        b = R.getBoundingClientRect(),
+        k = b.width / R.offsetWidth || 1,
+        X = this.px - (l.left - b.left) / k + 30,
+        Y = this.py - (l.top - b.top) / k - 110;
+      const z = 1 - Math.exp(-dt * 10);
+      this.pvx += (X - this.pvx) * z;
+      this.pvy += (Y - this.pvy) * z;
+      this.pv.style.transform = `translate(${Math.min(this.pvx, l.width / k - 340)}px,${this.pvy}px) rotate(${cl((X - this.pvx) * 0.04, -6, 6)}deg)`;
+      busy = true;
     }
     return busy;
   }
