@@ -224,3 +224,9 @@
     min-height: 50px;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .rt * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
