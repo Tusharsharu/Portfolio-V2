@@ -123,6 +123,20 @@ class Stage extends Page {
     this.nd = this.nd === undefined ? nT : this.nd + (nT - this.nd) * (1 - Math.exp(-dt * 7));
     if (Math.abs(nT - this.nd) > 0.003) busy = true;
     const nud = this.calm ? 0 : -this.nd * H * 0.055;
+    const dir = this.v;
+    if (Math.abs(dir) > 40) this.hd.classList.toggle('up', dir > 0 && this.y > 90);
+    const probe = this.y + 36;
+    let dark = t < 0.8;
+    if (rw > this.pins.s.h / H - 0.04) {
+      const e = this.$$('.pg').find((q) => {
+        const r = q.getBoundingClientRect(),
+          b = R.getBoundingClientRect();
+        return r.top - b.top <= 36 && r.bottom - b.top > 36;
+      });
+      if (e) dark = e.classList.contains('drk');
+    }
+    this.hd.classList.toggle('dkx', !dark);
+    this.hd.classList.toggle('bg', this.y > 90);
     if (on) {
       const u = ss(0.1, 0.95, t);
       this.hr.style.transform = `translateY(${-t * H * 0.95 + nud}px)`;
