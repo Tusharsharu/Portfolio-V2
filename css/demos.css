@@ -1,0 +1,71 @@
+.g48,
+.spl,
+.drw {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  font-size: 16px;
+}
+.gh,
+.dh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.gh button,
+.dh button,
+.dc .cx {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  border: 0;
+  background: var(--soft);
+  font-size: 15px;
+}
+.gb {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: #bbada0;
+  padding: 5px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  touch-action: none;
+  cursor: grab;
+  outline-offset: 3px;
+}
+.gc {
+  margin: 5px;
+  border-radius: 8px;
+  background: rgba(238, 228, 218, 0.35);
+}
+.gt {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  width: calc((100% - 10px) / 4);
+  height: calc((100% - 10px) / 4);
+  transition: transform 0.12s ease-out;
+}
+.gt i {
+  position: absolute;
+  inset: 5px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  font-weight: 600;
+  animation: pop 0.18s;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+  }
+}
+.hint {
+  margin: 0;
+  font-size: 15px;
+  color: var(--mut);
+}

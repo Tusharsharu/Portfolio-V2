@@ -51,6 +51,21 @@ class Stage extends Page {
         this.go('p' + i);
       }),
     );
+    this.$$('.cd').forEach((c) => {
+      const o = () => {
+        if (!c.classList.contains('on')) this.$$('.cd').forEach((q) => q.classList.toggle('on', q === c));
+      };
+      this.on(c, 'click', o);
+      this.on(c, 'keydown', (e) => {
+        if (e.target === c && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          o();
+        }
+      });
+    });
+    this.$$('[data-demo]').forEach((e) => {
+      if (!e.firstElementChild) DEMO[e.dataset.demo](e);
+    });
     const pv = this.$('.pv'),
       im = pv.firstElementChild;
     this.pvx = this.pvy = 0;

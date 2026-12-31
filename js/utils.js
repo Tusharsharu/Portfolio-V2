@@ -10,3 +10,6 @@ const mk = (h, c) => {
   e.innerHTML = h;
   return e;
 };
+
+// Playable demos register themselves here.
+const DEMO = {};
