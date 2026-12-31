@@ -178,3 +178,41 @@ details p {
   line-height: 1.5;
   color: var(--mut);
 }
+.ed {
+  padding-bottom: 70px;
+}
+.eb {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-top: 80px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+}
+.eb .de {
+  margin: 0;
+}
+.lk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  margin-top: 14px;
+  font-size: 17px;
+}
+.lk a,
+.lk button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.lk a:hover,
+.lk button:hover,
+.hd nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
