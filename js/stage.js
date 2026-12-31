@@ -15,6 +15,12 @@ class Stage extends Page {
     this.FT = 0;
     this.last = 0;
     this.fanb = this.$('.fan');
+    const IMG = {
+      1: ['images/careahead-ask.jpg', 'images/careahead-band.jpg'],
+      2: ['images/chupa-rustam-setup.jpg', null],
+      5: ['images/tripsplit-trips.jpg', 'images/tripsplit-new.jpg'],
+    };
+    this.IMG = IMG;
   }
   stop(i) {
     return this.pins.s.top + (0.3 + i + 0.4) * this.H;
@@ -173,6 +179,23 @@ class Stage extends Page {
         l.style.visibility = v ? 'visible' : 'hidden';
         if (v) l.style.clipPath = k === i + 1 ? `inset(${(1 - f) * 100}% 0 0 0)` : 'none';
         if (v) l.style.transform = k === i ? `translateY(${-f * 18}%)` : '';
+      });
+      const ac = this.IMG[act],
+        o = ac ? (act === i ? 1 - ss(0, 0.2, f) : ss(0.8, 1, f)) * (act === 0 ? e : 1) : 0;
+      if (ac && this.pa !== act) {
+        this.pa = act;
+        this.ph.forEach((n, k) => {
+          if (ac[k]) n.firstElementChild.src = ac[k];
+        });
+      }
+      this.ph.forEach((n, k) => {
+        const g = k ? 1 : -1,
+          w = P[act].w * 0.88,
+          sp = (m ? 0.62 : 0.66) * P[act].w * o;
+        n.style.opacity = ac && ac[k] ? o : 0;
+        n.style.width = w + 'px';
+        n.style.height = w * 2.1 + 'px';
+        n.style.transform = `translate(-50%,-50%) translate(${p.x + g * sp}px,${p.y + 14 + nud * e}px) rotate(${g * 7 * o}deg)`;
       });
       this.pt.forEach((n, k) => {
         const d = at - k,
