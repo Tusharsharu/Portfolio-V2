@@ -58,3 +58,26 @@ summary:focus-visible {
   color: #fff;
   font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
 }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-width: 260px;
+  min-height: 60px;
+  padding: 0 20px;
+  border-radius: 18px;
+  background: var(--ac);
+  color: #1b1d21;
+  font-size: 17px;
+  transition: background 0.3s;
+}
+.cta svg {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cta:hover svg {
+  transform: translateX(5px);
+}
+.cta:hover {
+  background: #ffc751;
+}
