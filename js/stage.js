@@ -21,6 +21,36 @@ class Stage extends Page {
       5: ['images/tripsplit-trips.jpg', 'images/tripsplit-new.jpg'],
     };
     this.IMG = IMG;
+    let d = null;
+    this.on(this.fanb, 'pointerdown', (e) => {
+      d = { x: e.clientX, f: this.FT, m: 0 };
+    });
+    this.on(R, 'pointermove', (e) => {
+      if (!d) return;
+      const q = e.clientX - d.x;
+      if (Math.abs(q) > 6) d.m = 1;
+      if (d.m) {
+        this.FT = d.f - q / 170;
+        this.hold = this.t;
+      }
+      this.wake();
+    });
+    this.on(window, 'pointerup', () => {
+      if (d && d.m) {
+        this.FT = Math.round(this.FT);
+        this.sup = performance.now();
+      }
+      d = null;
+    });
+    this.on(window, 'pointercancel', () => {
+      d = null;
+    });
+    this.fc.forEach((c, i) =>
+      this.on(c, 'click', () => {
+        if (performance.now() - (this.sup || 0) < 80) return;
+        this.go('p' + i);
+      }),
+    );
   }
   stop(i) {
     return this.pins.s.top + (0.3 + i + 0.4) * this.H;
