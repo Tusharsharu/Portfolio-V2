@@ -250,6 +250,13 @@ class Stage extends Page {
           n.style.transform = m ? `translateY(${y}px)` : `translateY(calc(-50% + ${y}px))`;
         }
       });
+      const sh = t > 1.35 && rw < this.pins.s.h / H - 0.98;
+      this.dk.style.transform = `translate(-50%,${sh ? 0 : 90}px)`;
+      this.dk.style.transition = 'transform .6s cubic-bezier(.16,1,.3,1)';
+      if (this.act !== act) {
+        this.act = act;
+        this.db.forEach((n, k) => n.classList.toggle('on', k === act));
+      }
     }
     return busy;
   }
