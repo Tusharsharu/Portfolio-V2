@@ -180,6 +180,17 @@ class Stage extends Page {
         if (v) l.style.clipPath = k === i + 1 ? `inset(${(1 - f) * 100}% 0 0 0)` : 'none';
         if (v) l.style.transform = k === i ? `translateY(${-f * 18}%)` : '';
       });
+      if (t > 1.2 && this.t - this.last > 3.2) {
+        this.last = this.t;
+        const im = [...this.sc[act].children];
+        if (im.length > 1) {
+          const z = (im.findIndex((n) => n.style.opacity === '1') + im.length) % im.length || 0;
+          im.forEach((n, k) => {
+            n.style.opacity = k === (z + 1) % im.length ? 1 : 0;
+          });
+        }
+      }
+      if (t > 1.1 && this.sc[act].children.length > 1 && !this.calm) busy = true;
       const ac = this.IMG[act],
         o = ac ? (act === i ? 1 - ss(0, 0.2, f) : ss(0.8, 1, f)) * (act === 0 ? e : 1) : 0;
       if (ac && this.pa !== act) {
