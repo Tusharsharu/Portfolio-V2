@@ -106,3 +106,39 @@ h1 {
   background: #1b1d21;
   opacity: 0;
 }
+.dv {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  background: #2b2e34;
+  box-shadow:
+    0 60px 90px -30px rgba(20, 24, 32, 0.38),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  opacity: 0;
+  will-change: transform;
+}
+.ds {
+  position: absolute;
+  overflow: hidden;
+  background: #fff;
+}
+.sc,
+.sc img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sc img {
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: opacity 0.9s;
+}
+.sc img + img {
+  opacity: 0;
+}
+.sc[data-i='0'] img,
+.fc[data-k='0'] img {
+  object-position: 0 0 !important;
+}
